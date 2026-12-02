@@ -1,6 +1,6 @@
 ---
 title: "Lockheed Martin"
-meta: "Software Intern, Offensive Cybersecurity Operations · Summers 2023 & 2024"
+meta: "Cybersecurity Software Engineering Intern · Summers 2023 & 2024"
 order: 3
 ---
 

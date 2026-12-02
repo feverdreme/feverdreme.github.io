@@ -1,6 +1,6 @@
 ---
 title: "Intuitive Surgical"
-meta: "Core Technology Engineering Software Intern · Summer 2025"
+meta: "Software Engineering Intern · Summer 2025"
 order: 2
 ---
 
