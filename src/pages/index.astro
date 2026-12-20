@@ -1,11 +1,8 @@
 ---
 import { getCollection, getEntry, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import ProjectCard from '../components/ProjectCard.astro';
 import ResearchEntry from '../components/ResearchEntry.astro';
-import WritingEntry from '../components/WritingEntry.astro';
 import ExperienceEntry from '../components/ExperienceEntry.astro';
-import { newestWritingFirst } from '../scripts/writing-order';
 
 const profile = await getEntry('profile', 'jeffrey');
 if (!profile) throw new Error('Missing profile content');
@@ -13,44 +10,66 @@ const { Content: Biography } = await render(profile);
 const person = profile.data;
 const projects = await getCollection('projects');
 const research = projects.filter(p => p.data.researchOrder).sort((a, b) => a.data.researchOrder! - b.data.researchOrder!);
-const featured = projects.filter(p => p.data.featuredOrder).sort((a, b) => a.data.featuredOrder! - b.data.featuredOrder!);
-const writing = (await getCollection('writing')).filter(p => p.data.homeOrder).sort(newestWritingFirst);
 const experience = (await getCollection('experience')).sort((a, b) => a.data.order - b.data.order);
-const teaching = (await getCollection('teaching')).sort((a, b) => a.data.order - b.data.order);
+function researchYears(period: string = '', current: boolean) {
+  const years = [...new Set(period.match(/\d{4}/g))];
+  return current ? `${years[0]}-Present` : years.join('–');
+}
 ---
 
 <Base>
-  <section class="hero" aria-labelledby="name">
-    <div>
-      <h1 id="name">{person.heading}</h1>
-      <div class="bio"><Biography /></div>
-      <div class="contact-links">
-        <a target="_blank" rel="noopener noreferrer" href={`mailto:${person.email}`}>Email</a>
-        <a target="_blank" rel="noopener noreferrer" href={person.github}>GitHub ↗</a>
-        <a target="_blank" rel="noopener noreferrer" href={person.cv}>Curriculum vitae ↗</a>
-      </div>
-    </div>
-    <div><img class="portrait" src={person.portrait} alt={person.portraitAlt} width="460" height="460" fetchpriority="high" /></div>
-  </section>
-
-  <section class="section" id="research" aria-labelledby="research-heading">
-    <div class="section-heading"><h2 id="research-heading">Research</h2></div>
+  <div id="about" data-panel>
+    <h1 class="sr-only">About {person.name}</h1>
+    <Biography />
+    <section class="preview">
+      <h2>Research</h2>
+      <ul>
+        {research.map(({ id, data }) => (
+          <li>
+            <a href={`#${id}`}>{data.title}</a>
+            <span class="meta">{researchYears(data.period, data.current)}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+    <section class="preview">
+      <h2>Experience</h2>
+      <ul>
+        {experience.map(({ id, data }) => (
+          <li>
+            <span><a href={`#${id}`}>{data.title}</a> · {data.role}</span>
+            <span class="meta">{data.period}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+  <section id="research" data-panel>
+    <h1>Research</h1>
     {research.map(project => <ResearchEntry project={project} />)}
   </section>
-
-  <section class="section" id="projects" aria-labelledby="projects-heading">
-    <div class="section-heading"><h2 id="projects-heading">Things I’ve built</h2><a target="_blank" rel="noopener noreferrer" href="/projects.html">All projects →</a></div>
-    <p class="section-intro">A selection of language implementations, systems, and tools. More projects and experiments are collected on the <a target="_blank" rel="noopener noreferrer" href="/projects.html">projects page</a>.</p>
-    <div class="project-list">{featured.map(project => <ProjectCard project={project} featured />)}</div>
+  <section id="experience" data-panel>
+    <h1>Experience</h1>
+    {experience.map(entry => <ExperienceEntry entry={entry} />)}
   </section>
-
-  <section class="section" id="writing" aria-labelledby="writing-heading">
-    <div class="section-heading"><h2 id="writing-heading">Writing &amp; presentations</h2><a target="_blank" rel="noopener noreferrer" href="/writing.html">All writing →</a></div>
-    {writing.map(entry => <WritingEntry entry={entry} featured />)}
-  </section>
-
-  <section class="section experience-grid" aria-label="Experience and teaching">
-    <div><h2>Experience</h2>{experience.map(entry => <ExperienceEntry entry={entry} />)}</div>
-    <div><h2>Teaching</h2>{teaching.map(entry => <ExperienceEntry entry={entry} />)}</div>
-  </section>
+  <script is:inline>
+    function showSection() {
+      const target = document.getElementById(location.hash.slice(1));
+      const active = target?.closest('[data-panel]') ?? document.getElementById('about');
+      for (const panel of document.querySelectorAll('[data-panel]')) {
+        panel.hidden = panel !== active;
+      }
+      for (const link of document.querySelectorAll('nav a')) {
+        if (link.dataset.section === active.id) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+      }
+      if (target === active) window.scrollTo(0, 0);
+      else target?.scrollIntoView();
+    }
+    showSection();
+    window.addEventListener('hashchange', showSection);
+    window.addEventListener('load', () => {
+      if (document.querySelector('[data-panel]:target')) window.scrollTo(0, 0);
+    });
+  </script>
 </Base>

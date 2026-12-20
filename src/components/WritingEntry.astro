@@ -3,21 +3,21 @@ import { render, type CollectionEntry } from 'astro:content';
 import Links from './Links.astro';
 import LinkedText from './LinkedText.astro';
 
-interface Props { entry: CollectionEntry<'writing'>; featured?: boolean }
-const { entry, featured = false } = Astro.props;
+interface Props { entry: CollectionEntry<'writing'> }
+const { entry } = Astro.props;
 const { Content } = await render(entry);
 const data = entry.data;
 ---
 
 <article class="writing-item">
   <div class="when">
-    {featured ? data.homeLabel : data.period}
-    {(featured ? data.homePeriod : data.format) && <span>{featured ? data.homePeriod : data.format}</span>}
+    <span>{data.period}</span>
+    {data.format && <span>{data.format}</span>}
   </div>
   <div>
-    <h3><a target="_blank" rel="noopener noreferrer" href={data.url}>{featured ? (data.homeTitle ?? data.title) : data.title} ↗</a></h3>
-    {!featured && data.meta && <p class="meta"><LinkedText text={data.meta} /></p>}
-    {featured && data.homeSummary ? <p><LinkedText text={data.homeSummary} /></p> : <Content />}
-    {!featured && <Links links={data.links} />}
+    <h3><a target="_blank" rel="noopener noreferrer" href={data.url}>{data.title} ↗</a></h3>
+    {data.meta && <p class="meta"><LinkedText text={data.meta} /></p>}
+    <Content />
+    <Links links={data.links} />
   </div>
 </article>

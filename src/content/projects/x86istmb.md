@@ -1,7 +1,7 @@
 ---
 title: "x86ISTMB"
 url: "https://github.com/ethanuppal/cs3110_compiler"
-catalogOrder: 1
+catalogOrder: 5
 categories:
   - "languages"
 technologies:

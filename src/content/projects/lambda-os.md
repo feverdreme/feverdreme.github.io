@@ -1,7 +1,7 @@
 ---
 title: "Lambda OS"
 url: "https://github.com/feverdreme/lambda_os"
-catalogOrder: 5
+catalogOrder: 6
 categories:
   - "languages"
 technologies:

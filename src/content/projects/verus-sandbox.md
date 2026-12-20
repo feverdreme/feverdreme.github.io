@@ -1,7 +1,7 @@
 ---
 title: "Verus-Sandbox"
 url: "https://github.com/feverdreme/verus-sandbox"
-catalogOrder: 6
+catalogOrder: 1
 categories:
   - "ai"
   - "tools"

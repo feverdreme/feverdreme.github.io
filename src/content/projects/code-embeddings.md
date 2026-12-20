@@ -1,7 +1,7 @@
 ---
 title: "Language-agnostic code embeddings"
 url: "/research/code-embeddings.html"
-catalogOrder: 3
+catalogOrder: 4
 categories:
   - "ai"
   - "languages"

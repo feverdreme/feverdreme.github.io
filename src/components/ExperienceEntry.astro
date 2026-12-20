@@ -1,13 +1,13 @@
 ---
 import { render, type CollectionEntry } from 'astro:content';
 
-interface Props { entry: CollectionEntry<'experience'> | CollectionEntry<'teaching'> }
+interface Props { entry: CollectionEntry<'experience'> }
 const { entry } = Astro.props;
 const { Content } = await render(entry);
 ---
 
-<article class="experience-item">
+<article class="experience-item" id={entry.id}>
   <h3>{entry.data.title}</h3>
-  <p class="meta">{entry.data.meta}</p>
+  <p class="meta">{entry.data.role} · {entry.data.period}</p>
   <Content />
 </article>

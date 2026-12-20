@@ -1,6 +1,6 @@
 ---
 title: "Dynamic scheduling for type inference"
-researchOrder: 3
+researchOrder: 4
 period: "2024–2025"
 current: false
 meta: "Cornell University · Advisors: Nate Foster & Jules Jacobs"

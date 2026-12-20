@@ -1,7 +1,7 @@
 ---
 title: "AI-assisted verification & proof synthesis"
 researchOrder: 1
-period: "Fall 2026"
+period: "Fall 2026–present"
 current: true
 meta: "Cornell University · Advisor: Alexandra Silva"
 researchLinks:
@@ -9,4 +9,4 @@ researchLinks:
     url: "https://github.com/feverdreme/verus-sandbox"
 ---
 
-I’m working with Alexandra Silva on AI-assisted program verification, with a focus on hyperproperties—properties that relate multiple program executions, such as whether secret inputs affect public outputs. I built Verus-Sandbox to evaluate proof-generation agents with controlled source access and checks against unchanged programs and specifications. I’ve also encoded and verified examples of noninterference, nondeterministic behavior, and probabilistic privacy in Verus to investigate how proof formulation affects automated verification.
+We are extending SMT-based verification to Outcome Logic to reason about probabilistic programs and hyperproperties. My work in Verus examines whether LLMs can synthesize the inductive loop invariants and auxiliary lemmas needed to prove a given specification. I developed <a href="https://github.com/feverdreme/verus-sandbox" target="_blank" rel="noopener noreferrer">Verus-Sandbox</a> to evaluate these proofs.

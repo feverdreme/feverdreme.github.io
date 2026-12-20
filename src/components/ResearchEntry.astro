@@ -9,7 +9,7 @@ const { Content } = await render(project);
 const data = project.data;
 ---
 
-<article class="research-entry">
+<article class="research-entry" id={project.id}>
   <div class="when">
     {data.current && <span class="status">Current</span>}
     <span>{data.period}</span>

@@ -1,5 +1,5 @@
 ---
-title: "Modern Practices and Type Integration"
+title: "CU AUV: Modern Practices and Type Integration"
 url: "/assets/cuauv-modern-practices-and-types.pdf"
 date: "2024-05"
 section: "reports"

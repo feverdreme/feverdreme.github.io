@@ -56,7 +56,7 @@ const writing = defineCollection({
 
 const experience = defineCollection({
   loader: loader('experience'),
-  schema: z.object({ title: z.string(), meta: z.string(), order }),
+  schema: z.object({ title: z.string(), role: z.string(), period: z.string(), order }),
 });
 
 const teaching = defineCollection({
@@ -68,7 +68,8 @@ const profile = defineCollection({
   loader: loader('profile'),
   schema: z.object({
     name: z.string(),
-    heading: z.string(),
+    degree: z.string(),
+    university: z.string(),
     email: z.email(),
     github: z.url(),
     cv: z.string(),

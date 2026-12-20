@@ -1,6 +1,6 @@
 ---
 title: "Interpreting authorship representations"
-researchOrder: 4
+researchOrder: 3
 period: "Spring 2026"
 current: false
 meta: "Cornell University · Advisor: Claire Cardie"
